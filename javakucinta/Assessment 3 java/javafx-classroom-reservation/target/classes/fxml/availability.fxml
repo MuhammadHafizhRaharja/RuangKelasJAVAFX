@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox spacing="16" alignment="CENTER" xmlns:fx="http://javafx.com/fxml" fx:controller="app.controller.AvailabilityController">
+    <HBox spacing="8" alignment="CENTER">
+        <Label text="Tanggal:"/>
+        <DatePicker fx:id="datePicker"/>
+        <Button text="Tampilkan" onAction="#handleShow"/>
+    </HBox>
+    <TableView fx:id="roomTable" styleClass="table-view">
+        <columns>
+            <TableColumn text="Nama Lab" fx:id="colRoomName"/>
+            <TableColumn text="Status" fx:id="colRoomStatus"/>
+            <TableColumn text="Nama Peminjam" fx:id="colUser"/>
+            <TableColumn text="Durasi" fx:id="colDuration"/>
+            <TableColumn text="Role" fx:id="colRole"/>
+        </columns>
+    </TableView>
+    <Button text="Tutup" onAction="#handleClose"/>
+</VBox>

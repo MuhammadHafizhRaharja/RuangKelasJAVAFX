@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="app.controller.ReservationController">
+    <top>
+        <Label text="Reservasi Ruang Kelas" styleClass="header" BorderPane.alignment="CENTER"/>
+    </top>
+    <center>
+        <VBox spacing="24" alignment="CENTER" styleClass="container">
+            <GridPane hgap="16" vgap="16" styleClass="form-grid">
+                <columnConstraints>
+                    <ColumnConstraints halignment="RIGHT" minWidth="120"/>
+                    <ColumnConstraints halignment="LEFT" minWidth="220"/>
+                </columnConstraints>
+                <Label text="Nama:" GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="form-label"/>
+                <TextField fx:id="nameField" promptText="Nama Pengguna" GridPane.rowIndex="0" GridPane.columnIndex="1" styleClass="form-input"/>
+
+                <Label text="Role:" GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="form-label"/>
+                <ComboBox fx:id="userComboBox" GridPane.rowIndex="1" GridPane.columnIndex="1" styleClass="form-input"/>
+
+                <Label text="Deskripsi:" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="form-label"/>
+                <TextArea fx:id="descriptionField" promptText="Deskripsi Kegiatan" GridPane.rowIndex="2" GridPane.columnIndex="1" styleClass="form-input"/>
+
+                <Label text="Kelas:" GridPane.rowIndex="3" GridPane.columnIndex="0" styleClass="form-label"/>
+                <ComboBox fx:id="classComboBox" GridPane.rowIndex="3" GridPane.columnIndex="1" styleClass="form-input"/>
+
+                <Label text="Tanggal:" GridPane.rowIndex="4" GridPane.columnIndex="0" styleClass="form-label"/>
+                <DatePicker fx:id="datePicker" GridPane.rowIndex="4" GridPane.columnIndex="1" styleClass="form-input"/>
+
+                <Label text="Jam Mulai:" GridPane.rowIndex="5" GridPane.columnIndex="0" styleClass="form-label"/>
+                <ComboBox fx:id="startTimeComboBox" GridPane.rowIndex="5" GridPane.columnIndex="1" styleClass="form-input"/>
+
+                <Label text="Jam Selesai:" GridPane.rowIndex="6" GridPane.columnIndex="0" styleClass="form-label"/>
+                <ComboBox fx:id="endTimeComboBox" GridPane.rowIndex="6" GridPane.columnIndex="1" styleClass="form-input"/>
+                
+                <Label text="Approval by: " GridPane.rowIndex="7" GridPane.columnIndex="0" styleClass="form-label"/>
+                <TextField fx:id="colApproval" promptText="Approve" GridPane.rowIndex="7" GridPane.columnIndex="1" styleClass="form-input"/>
+            </GridPane>
+            <HBox spacing="20" alignment="CENTER">
+                <Button text="Reservasi" onAction="#handleReservation" styleClass="primary-btn"/>
+                <Button text="Batal" onAction="#handleCancel" styleClass="danger-btn"/>
+                <Button text="Lihat Ketersediaan Kelas" onAction="#openAvailabilityPage" styleClass="primary-btn"/>
+            </HBox>
+            <Label fx:id="notificationLabel" styleClass="notification"/>
+        </VBox>
+    </center>
+    <bottom>
+        <VBox spacing="0">
+            <!-- TableView jadwal reservasi -->
+            <TableView fx:id="scheduleTable" styleClass="table-view">
+                <columns>
+                    <TableColumn text="Nama Kelas" fx:id="colClass"/>
+                    <TableColumn text="Tanggal" fx:id="colDate"/>
+                    <TableColumn text="Jam Mulai" fx:id="colStart"/>
+                    <TableColumn text="Jam Selesai" fx:id="colEnd"/>
+                    <TableColumn text="Nama" fx:id="colUser"/>
+                    <TableColumn text="Role" fx:id="colRole"/>
+                    <TableColumn text="Deskripsi" fx:id="colDesc"/>
+                    <TableColumn text="Status" fx:id="colStatus"/>
+                    <TableColumn text="Approval Admin" fx:id="colApproval"/>
+                </columns>
+            </TableView>
+            <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-padding: 8 0 0 0;">
+                <Label text="Filter Ruang:"/>
+                <ComboBox fx:id="filterRoomComboBox"/>
+                <Label text="Tanggal:"/>
+                <DatePicker fx:id="filterDatePicker"/>
+                <Button text="Tampilkan" onAction="#handleFilter"/>
+                <Button text="Reset" onAction="#handleResetFilter"/>
+            </HBox>
+        </VBox>
+    </bottom>
+</BorderPane>
